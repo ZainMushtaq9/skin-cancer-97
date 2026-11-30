@@ -1,0 +1,5 @@
+,orig_height,orig_height,orig_height,orig_width,orig_width,orig_width
+,min,max,mean,min,max,mean
+label,,,,,,
+benign,224,224,224.0,224,224,224.0
+malignant,224,224,224.0,224,224,224.0

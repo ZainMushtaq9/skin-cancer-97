@@ -1,0 +1,9 @@
+label,channel,p5,p25,p50,p75,p95
+benign,R,138,186,209,225,244
+benign,G,56,114,140,157,183
+benign,B,55,114,143,160,200
+benign,gray,89,139,165,180,202
+malignant,R,112,163,186,212,245
+malignant,G,67,124,155,182,220
+malignant,B,51,106,138,167,209
+malignant,gray,78,134,160,185,221

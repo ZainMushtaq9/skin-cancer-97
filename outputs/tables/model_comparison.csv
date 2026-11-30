@@ -1,0 +1,5 @@
+model,train_accuracy,val_accuracy,train_precision,val_precision,train_recall,val_recall,train_f1,val_f1,train_roc_auc,val_roc_auc
+majority_baseline,0.8889,0.8889,0.8889,0.8889,1.0,1.0,0.9412,0.9412,,
+logreg_pca50,0.9954,0.9074,0.9948,0.9574,1.0,0.9375,0.9974,0.9474,1.0,0.8438
+svm_rbf_pca50,0.8981,0.8333,1.0,0.9333,0.8854,0.875,0.9392,0.9032,0.9946,0.7222
+mlp_pca30,0.9907,0.8519,0.9897,0.8846,1.0,0.9583,0.9948,0.92,1.0,0.7778

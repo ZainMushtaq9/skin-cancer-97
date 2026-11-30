@@ -1,0 +1,3 @@
+label,mean,std,min,max
+benign,1.0,0.0,1.0,1.0
+malignant,1.0,0.0,1.0,1.0

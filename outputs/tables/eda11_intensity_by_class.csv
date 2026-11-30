@@ -1,0 +1,3 @@
+label,mean,std,min,max
+benign,0.6155,0.0696,0.4596,0.791
+malignant,0.6148,0.1022,0.3044,0.8619

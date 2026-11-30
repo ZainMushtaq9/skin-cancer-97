@@ -1,0 +1,4 @@
+model,val_roc_auc
+logreg_pca50,0.8438
+svm_rbf_pca50,0.7222
+mlp_pca30,0.7778

@@ -1,0 +1,4 @@
+group,n_dims,mean,std,min,max
+gray_32x32_pixels,1024,0.6222,0.1602,0.0,1.0
+rgb_hist_8bin_x3,24,0.0417,0.0603,0.0,0.3192
+intensity_stats_5,5,0.5039,0.2503,0.0078,1.0

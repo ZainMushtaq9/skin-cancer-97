@@ -1,0 +1,12 @@
+metric,value
+total_images,270
+benign_images,30
+malignant_images,240
+image_size_px,224x224
+aspect_ratio,1.0
+file_extensions,jpg only
+md5_duplicate_files,0
+planned_train_n_80pct,216
+planned_val_n_20pct,54
+feature_dims,1053
+majority_baseline_accuracy,0.8889
