@@ -1,0 +1,12 @@
+skin-cancer-97 verified run
+dataset: shashanks1202/skin-cancer-dataset, 270 images (benign 30, malignant 240), all 224x224 RGB
+split: stratified 80/20, seed 42 -> train 216 (benign 24, malignant 192), validation 54 (benign 6, malignant 48)
+features: 1053 dims = 32x32 grayscale pixels (1024) + 8-bin RGB histograms (24) + intensity stats (5)
+models: logreg (scaler+PCA50), svm rbf C=1 balanced (scaler+PCA50), mlp hidden (64,) max_iter=300 (scaler+PCA30)
+full source CNN (TensorFlow, GPU T4 x2, 10 epochs) was NOT trained locally; no tensorflow/torch in this environment
+best validation model: logreg_pca50 val_accuracy=0.9074
+            model  train_accuracy  val_accuracy  train_precision  val_precision  train_recall  val_recall  train_f1  val_f1  train_roc_auc  val_roc_auc
+majority_baseline          0.8889        0.8889           0.8889         0.8889        1.0000      1.0000    0.9412  0.9412            NaN          NaN
+     logreg_pca50          0.9954        0.9074           0.9948         0.9574        1.0000      0.9375    0.9974  0.9474         1.0000       0.8438
+    svm_rbf_pca50          0.8981        0.8333           1.0000         0.9333        0.8854      0.8750    0.9392  0.9032         0.9946       0.7222
+        mlp_pca30          0.9907        0.8519           0.9897         0.8846        1.0000      0.9583    0.9948  0.9200         1.0000       0.7778
