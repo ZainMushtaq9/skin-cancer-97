@@ -1,59 +1,40 @@
-# Skin Cancer Prediction — CNN
-A CNN notebook, with a full 30-cell EDA and a
-documented small verified run. The notebook CNN was **not** trained locally
-(no TensorFlow/PyTorch in this environment); the verified run uses
-handcrafted image features + a classifier on the full 270-image dataset.
-Full detail: [`REPORT.md`](REPORT.md).
-- **Dataset:** Skin Cancer Dataset (`shashanks1202/skin-cancer-dataset`, MIT) — 270 images, 224×224 RGB: malignant 240 (88.89%), benign 30 (11.11%)
-- **Notebook:** `skin-cancer-97.ipynb` (44 code cells, 0 markdown cells, executed, no errors)
-- **Full report:** `REPORT.md`
-## Results (verified small run — full 270-image dataset, stratified 80/20, seed 42)
-Features: 1,053 dims = 32×32 grayscale pixels (1,024) + 8-bin RGB
-histograms (24) + intensity stats (5). Positive class = malignant.
-| Model | Train accuracy | Validation accuracy (n=54) | Val precision | Val recall | Val F1 | Val ROC-AUC | 5-fold CV accuracy |
-|---|---|---|---|---|---|---|---|
-| Majority baseline | 0.8889 | 0.8889 | 0.8889 | 1.0000 | 0.9412 | — | — |
-| Logistic Regression (PCA 50) | 0.9954 | **0.9074** | 0.9574 | 0.9375 | 0.9474 | **0.8438** | **0.8612 ± 0.0289** |
-| SVM RBF (PCA 50) | 0.8981 | 0.8333 | 0.9333 | 0.8750 | 0.9032 | 0.7222 | 0.8056 ± 0.0453 |
-| Small MLP (PCA 30) | 0.9907 | 0.8519 | 0.8846 | 0.9583 | 0.9200 | 0.7778 | 0.8566 ± 0.0304 |
-The SVM validates *below* the majority baseline; the MLP predicts all 6
-benign validation images as malignant (benign recall 0.0). All three models
-## Sample images
-![Sample grid](outputs/figures/eda07_sample_grid.png)
-## Class balance
-![Class balance](outputs/figures/eda05_class_balance.png)
-Malignant 240 (88.89%), benign 30 (11.11%). Always-malignant = 0.8889.
-## Confusion matrices (validation n=54)
-![Confusion matrices](outputs/figures/confusion_matrices.png)
-Logistic Regression [[4, 2], [3, 45]]; SVM [[3, 3], [6, 42]]; MLP
-[[0, 6], [2, 46]] (rows = true, columns = predicted; benign first).
-## ROC curves (validation n=54)
-![ROC curves](outputs/figures/roc_curves.png)
-## What's inside
-- `skin-cancer-97.ipynb` — clean notebook: 44 code cells only (0 markdown cells), 30 EDA code cells (EDA 1–EDA 30),
-handcrafted features, 3 models + baseline, validation (CV, confusion matrices, ROC, per-class reports, example-image prediction)
-- `data/train_cancer/` — dataset (270 JPG images: benign 30, malignant 240)
-- `outputs/figures/` — 22 PNG charts
-- `outputs/tables/` — 19 CSV tables (model comparison, CV, classification report, EDA summary, …)
-- `outputs/models/` — best model (`best_logreg_pca50.joblib`) + `run_summary.txt`
-## Dataset
-(**MIT**). All 270 images are 224×224 RGB JPG; 0 md5 duplicates; benign
-files average 54.45 KB vs malignant 19.90 KB. The `train_cancer` folder
-dataset attached to the kernel (id 5521547). Note: 23 numeric
-filenames exist in both classes, so an ID alone does not identify an image.
-## How to run
-```bash
-cd 17-skin-cancer-97
-# download the dataset first if data/ is empty (6.6 MB):
--d shashanks1202/skin-cancer-dataset -p data --unzip
-# execute (about 15 minutes):
-~/workspace/venv_nb/bin/python -m nbconvert --to notebook --execute \
-skin-cancer-97.ipynb \
---output skin-cancer-97.ipynb \
---ExecutePreprocessor.timeout=7200
-```
-Runs in about 15 minutes and regenerates `outputs/figures/`,
-`outputs/tables/` and `outputs/models/`. The verified run was executed
-from a copy in `/tmp` because the home filesystem twice refused writes
-with "Disk quota exceeded" mid-run; the finished notebook and outputs
-were copied back and verified.
+# Skin Cancer Classification: Hand-Crafted Colour, Texture and Border Features
+
+Classify skin lesions as benign or malignant from 270 photographs (30 benign, 240 malignant) with 45 hand-crafted features per image — ranked by ROC-AUC, with malignant recall as the safety metric and file size deliberately excluded as a leak.
+
+## Results
+
+| Model | Train accuracy | CV accuracy | Test accuracy | Precision | Recall (malignant) | Recall (benign) | F1 | ROC-AUC | Avg precision |
+|---|---|---|---|---|---|---|---|---|---|
+| XGBoost | 1.0000 | 0.9167 | 0.9259 | 0.9583 | 0.9583 | 0.6667 | 0.9583 | 0.7535 | 0.9489 |
+| Random Forest | 1.0000 | 0.9168 | 0.9444 | 0.9412 | 1.0000 | 0.5000 | 0.9697 | 0.7500 | 0.9436 |
+| SVM (RBF, tuned) | 1.0000 | 0.9308 | 0.9259 | 0.9231 | 1.0000 | 0.3333 | 0.9600 | 0.6736 | 0.9040 |
+| Logistic Regression | 0.8750 | 0.8200 | 0.8333 | 0.9333 | 0.8750 | 0.5000 | 0.9032 | 0.6493 | 0.9271 |
+| Majority baseline | 0.8889 | — | 0.8889 | 0.8889 | 1.0000 | 0.0000 | 0.9412 | — | — |
+
+- Test set: **54 held-out images** (6 benign, 48 malignant).
+- Best model by ROC-AUC: **XGBoost (0.7535)**. Random Forest has the highest test accuracy (0.9444) but lower ROC-AUC and benign recall 0.5000 — accuracy is not the ranking metric here.
+- The majority baseline already scores 0.8889 accuracy; one test image is worth 1.85 accuracy points and 16.7 benign-recall points.
+- File size is deliberately **not** a feature: benign files average 54.45 KB vs malignant 19.90 KB — a compression artefact, not a diagnostic signal.
+- Train–test gap for XGBoost: **0.0741**; quality-gate verdict **ceiling-limited**.
+- Final live demo in the notebook: **3/3 CORRECT** on the first three held-out test images.
+
+## Data
+
+Skin-cancer image set: 270 photographs, benign 30 / malignant 240 (88.89%). 45 features per image: DCT 17, LBP 10, intensity 5, colour 7, saturation 2, border/asymmetry 4. Benign images are redder and more saturated (saturation 0.3695 vs 0.2812); mean intensity is almost identical (0.6155 vs 0.6148). The image files are **not** shipped in the repository; the figures below are the notebook's own plots.
+
+![Sample images, 4 benign + 4 malignant](figures/sample-images.png)
+
+![ROC curves on the held-out test set (n=54, 6 benign)](figures/roc-curves.png)
+
+![Final prediction demo — first 3 test images](figures/demo-images.png)
+
+## Files
+
+- `17-skin-cancer-github.ipynb` — the full analysis, 32 code cells, executed with stored outputs (0 errors). Loads the cached feature table, tunes the SVM, cross-validates four models, and evaluates on the held-out test set.
+- `REPORT.md` — the complete report: gap, innovation, methodology, dataset, results, validation, prediction demo, future plan, references, and rerun notes.
+- `figures/` — the notebook's own plot outputs: sample images, colour boxplots, correlation heatmap, ROC curves, confusion matrices, and the prediction demo.
+
+## Rerunning
+
+Python 3.12.3 with NumPy, pandas, Matplotlib, Seaborn, Pillow, scikit-image, SciPy, scikit-learn and XGBoost. Place the image folder under `data/train_cancer` next to the notebook (not shipped in the repo); the cached `features.csv` (270 rows) in the working folder is loaded directly when present. Run top to bottom — it regenerates `results_summary.csv`. All random seeds are fixed (`random_state=42`), so a rerun gives the same numbers.
